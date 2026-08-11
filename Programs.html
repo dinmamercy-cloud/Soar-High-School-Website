@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Programs | Soar High International School</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7faff;
+      color: #17233c;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* =========================
+       TOP BAR
+    ========================== */
+
+    .top-bar {
+      background: #102a72;
+      color: white;
+      padding: 9px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .top-bar span {
+      margin-right: 15px;
+    }
+
+    /* =========================
+       NAVIGATION
+    ========================== */
+
+    nav {
+      background: white;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffb703, #fb5607);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(251,86,7,0.3);
+    }
+
+    .logo h2 {
+      color: #102a72;
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .logo small {
+      color: #fb5607;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: #17233c;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #fb5607;
+    }
+
+    .nav-btn {
+      background: linear-gradient(135deg, #ffb703, #fb5607);
+      color: white !important;
+      padding: 11px 18px;
+      border-radius: 25px;
+    }
+
+    /* =========================
+       PAGE HERO
+    ========================== */
+
+    .page-hero {
+      min-height: 440px;
+
+      background:
+        linear-gradient(
+          120deg,
+          rgba(16,42,114,0.95),
+          rgba(36,85,180,0.84)
+        ),
+        url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1500&q=80");
+
+      background-size: cover;
+      background-position: center;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+
+      color: white;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+
+      position: absolute;
+
+      width: 350px;
+      height: 350px;
+
+      border-radius: 50%;
+
+      background: #ffb703;
+
+      opacity: 0.15;
+
+      right: -120px;
+      top: -120px;
+    }
+
+    .page-hero::after {
+      content: "";
+
+      position: absolute;
+
+      width: 230px;
+      height: 230px;
+
+      border-radius: 50%;
+
+      background: #fb5607;
+
+      opacity: 0.15;
+
+      left: -100px;
+      bottom: -100px;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+
+      padding: 50px 20px;
+    }
+
+    .page-hero-content span {
+      color: #ffb703;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 14px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(42px, 7vw, 65px);
+      margin: 15px 0;
+    }
+
+    .page-hero p {
+      max-width: 720px;
+      margin: auto;
+      color: #edf2ff;
+      font-size: 17px;
+    }
+
+    /* =========================
+       SECTION
+    ========================== */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 50px;
+    }
+
+    .section-title span {
+      color: #fb5607;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .section-title h2 {
+      color: #102a72;
+      font-size: 38px;
+      margin: 10px 0;
+    }
+
+    .section-title p {
+      color: #667085;
+    }
+
+    /* =========================
+       PROGRAM CARDS
+    ========================== */
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .program-card {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+
+      box-shadow: 0 12px 35px rgba(16,42,114,0.08);
+
+      transition: 0.35s;
+
+      border-bottom: 6px solid #ffb703;
+    }
+
+    .program-card:nth-child(2) {
+      border-bottom-color: #2a9d8f;
+    }
+
+    .program-card:nth-child(3) {
+      border-bottom-color: #fb5607;
+    }
+
+    .program-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(16,42,114,0.15);
+    }
+
+    .program-image {
+      height: 220px;
+
+      background-size: cover;
+      background-position: center;
+    }
+
+    .early-years {
+      background-image:
+        linear-gradient(
+          rgba(255,183,3,0.15),
+          rgba(16,42,114,0.2)
+        ),
+        url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .primary {
+      background-image:
+        linear-gradient(
+          rgba(42,157,143,0.15),
+          rgba(16,42,114,0.2)
+        ),
+        url("https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .secondary {
+      background-image:
+        linear-gradient(
+          rgba(251,86,7,0.15),
+          rgba(16,42,114,0.2)
+        ),
+        url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .program-content {
+      padding: 30px;
+    }
+
+    .program-icon {
+      width: 60px;
+      height: 60px;
+
+      border-radius: 17px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 28px;
+
+      background: #fff1cc;
+
+      margin-bottom: 18px;
+    }
+
+    .program-card:nth-child(2) .program-icon {
+      background: #d8f3ef;
+    }
+
+    .program-card:nth-child(3) .program-icon {
+      background: #ffe1d5;
+    }
+
+    .program-content h3 {
+      color: #102a72;
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .program-content p {
+      color: #667085;
+      margin-bottom: 18px;
+    }
+
+    .program-list {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .program-list li {
+      margin: 8px 0;
+      color: #344054;
+      font-size: 14px;
+    }
+
+    .program-list li::before {
+      content: "✓";
+
+      background: #2a9d8f;
+      color: white;
+
+      width: 20px;
+      height: 20px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      margin-right: 8px;
+
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .program-btn {
+      display: inline-block;
+
+      color: #fb5607;
+
+      font-weight: bold;
+
+      transition: 0.3s;
+    }
+
+    .program-btn:hover {
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================
+       SUBJECT AREAS
+    ========================== */
+
+    .subject-section {
+      background: #eef5ff;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .subject {
+      background: white;
+      border-radius: 20px;
+      padding: 25px 18px;
+      text-align: center;
+
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+
+      transition: 0.3s;
+    }
+
+    .subject:hover {
+      transform: translateY(-7px);
+    }
+
+    .subject-icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .subject h3 {
+      color: #102a72;
+      font-size: 18px;
+    }
+
+    .subject p {
+      color: #667085;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    /* =========================
+       LEARNING APPROACH
+    ========================== */
+
+    .approach {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .approach-image {
+      min-height: 430px;
+
+      border-radius: 30px;
+
+      background:
+        linear-gradient(
+          rgba(16,42,114,0.1),
+          rgba(251,86,7,0.1)
+        ),
+        url("https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80");
+
+      background-size: cover;
+      background-position: center;
+
+      box-shadow: 0 20px 45px rgba(16,42,114,0.12);
+    }
+
+    .approach-text span {
+      color: #fb5607;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .approach-text h2 {
+      color: #102a72;
+      font-size: 38px;
+      line-height: 1.2;
+      margin: 12px 0 18px;
+    }
+
+    .approach-text p {
+      color: #667085;
+      margin-bottom: 18px;
+    }
+
+    .approach-list {
+      list-style: none;
+    }
+
+    .approach-list li {
+      background: white;
+      padding: 14px 18px;
+      margin: 10px 0;
+      border-radius: 12px;
+
+      box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+
+      font-weight: bold;
+      color: #344054;
+    }
+
+    .approach-list li span {
+      color: #fb5607;
+      margin-right: 8px;
+    }
+
+    /* =========================
+       CTA
+    ========================== */
+
+    .cta {
+      background:
+        linear-gradient(
+          120deg,
+          #fb5607,
+          #ff8c42,
+          #ffb703
+        );
+
+      color: white;
+
+      text-align: center;
+
+      border-radius: 30px;
+
+      padding: 65px 25px;
+
+      width: 90%;
+      max-width: 1200px;
+
+      margin: 0 auto 85px;
+    }
+
+    .cta h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: 0 auto 25px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+
+      background: white;
+      color: #fb5607;
+
+      padding: 14px 28px;
+
+      border-radius: 30px;
+
+      font-weight: bold;
+
+      transition: 0.3s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer {
+      background: #081a49;
+      color: white;
+      padding: 60px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+    }
+
+    footer h3 {
+      color: #ffb703;
+      margin-bottom: 18px;
+    }
+
+    footer p,
+    footer a {
+      color: #c9d5f1;
+      font-size: 14px;
+    }
+
+    footer a {
+      display: block;
+      margin: 8px 0;
+    }
+
+    footer a:hover {
+      color: #ffb703;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+
+      margin-top: 40px;
+
+      padding-top: 20px;
+
+      text-align: center;
+
+      color: #aab9d8;
+
+      font-size: 13px;
+    }
+
+    /* =========================
+       RESPONSIVE DESIGN
+    ========================== */
+
+    @media (max-width: 950px) {
+
+      nav ul {
+        gap: 12px;
+      }
+
+      .program-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .subject-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .approach {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+
+      .top-bar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav ul li a {
+        font-size: 12px;
+      }
+
+      .page-hero {
+        min-height: 400px;
+      }
+
+      .program-grid,
+      .subject-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-text h2 {
+        font-size: 30px;
+      }
+
+      .cta h2 {
+        font-size: 32px;
+      }
+
+      .approach-image {
+        min-height: 350px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- =========================
+       TOP BAR
+  ========================== -->
+
+  <div class="top-bar">
+
+    <div>
+      <span>📞 +234 800 000 0000</span>
+      <span>✉️ info@soarhighschool.com</span>
+    </div>
+
+    <div>
+      <span>Admissions Now Open</span>
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       NAVIGATION
+  ========================== -->
+
+  <nav>
+
+    <div class="logo">
+
+      <div class="logo-icon">
+        SH
+      </div>
+
+      <div>
+        <h2>SOAR HIGH</h2>
+        <small>INTERNATIONAL SCHOOL</small>
+      </div>
+
+    </div>
+
+
+    <ul>
+
+      <li>
+        <a href="home.html">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="about.html">
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="programs.html">
+          Programs
+        </a>
+      </li>
+
+      <li>
+        <a href="index.html#facilities">
+          Facilities
+        </a>
+      </li>
+
+      <li>
+        <a href="#contact">
+          Contact
+        </a>
+      </li>
+
+      <li>
+        <a href="index.html#admission" class="nav-btn">
+          Apply Now
+        </a>
+      </li>
+
+    </ul>
+
+  </nav>
+
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <section class="page-hero">
+
+    <div class="page-hero-content">
+
+      <span>
+        Explore Our Learning Programs
+      </span>
+
+      <h1>
+        Our Programs
+      </h1>
+
+      <p>
+        Discover thoughtfully designed educational programs that
+        nurture curiosity, build strong academic foundations and
+        prepare students to confidently soar into the future.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       MAIN PROGRAMS
+  ========================== -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <span>
+          Academic Programs
+        </span>
+
+        <h2>
+          Learning for Every Stage
+        </h2>
+
+        <p>
+          From the early years through secondary education, our
+          programs are designed to meet students where they are
+          and help them reach their full potential.
+        </p>
+
+      </div>
+
+
+      <div class="program-grid">
+
+
+        <!-- EARLY YEARS -->
+
+        <div class="program-card">
+
+          <div class="program-image early-years"></div>
+
+          <div class="program-content">
+
+            <div class="program-icon">
+              🧸
+            </div>
+
+            <h3>
+              Early Years
+            </h3>
+
+            <p>
+              A warm, safe and stimulating environment where
+              young children begin their educational journey
+              through play, exploration and discovery.
+            </p>
+
+            <ul class="program-list">
+
+              <li>
+                Early literacy development
+              </li>
+
+              <li>
+                Numeracy and basic reasoning
+              </li>
+
+              <li>
+                Creative activities
+              </li>
+
+              <li>
+                Social and emotional development
+              </li>
+
+              <li>
+                Fun learning experiences
+              </li>
+
+            </ul>
+
+            <a href="#contact" class="program-btn">
+              Learn More →
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- PRIMARY -->
+
+        <div class="program-card">
+
+          <div class="program-image primary"></div>
+
+          <div class="program-content">
+
+            <div class="program-icon">
+              📚
+            </div>
+
+            <h3>
+              Primary School
+            </h3>
+
+            <p>
+              Our primary program develops strong academic
+              foundations while encouraging curiosity,
+              creativity, confidence and independent thinking.
+            </p>
+
+            <ul class="program-list">
+
+              <li>
+                Mathematics and numeracy
+              </li>
+
+              <li>
+                English and literacy
+              </li>
+
+              <li>
+                Basic Science and Technology
+              </li>
+
+              <li>
+                ICT and digital skills
+              </li>
+
+              <li>
+                Creative arts and sports
+              </li>
+
+            </ul>
+
+            <a href="#contact" class="program-btn">
+              Learn More →
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- SECONDARY -->
+
+        <div class="program-card">
+
+          <div class="program-image secondary"></div>
+
+          <div class="program-content">
+
+            <div class="program-icon">
+              🎓
+            </div>
+
+            <h3>
+              Secondary School
+            </h3>
+
+            <p>
+              Our secondary program challenges students to
+              think critically, build confidence and prepare
+              for higher education and future careers.
+            </p>
+
+            <ul class="program-list">
+
+              <li>
+                Strong academic curriculum
+              </li>
+
+              <li>
+                Science and technology
+              </li>
+
+              <li>
+                Mathematics and problem solving
+              </li>
+
+              <li>
+                Leadership development
+              </li>
+
+              <li>
+                Career and future preparation
+              </li>
+
+            </ul>
+
+            <a href="#contact" class="program-btn">
+              Learn More →
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       SUBJECT AREAS
+  ========================== -->
+
+  <section class="subject-section">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <span>
+          What We Teach
+        </span>
+
+        <h2>
+          Key Learning Areas
+        </h2>
+
+        <p>
+          We provide students with broad learning experiences
+          that develop academic knowledge and practical skills.
+        </p>
+
+      </div>
+
+
+      <div class="subject-grid">
+
+
+        <div class="subject">
+
+          <div class="subject-icon">
+            📖
+          </div>
+
+          <h3>
+            English Language
+          </h3>
+
+          <p>
+            Communication, reading, writing and comprehension.
+          </p>
+
+        </div>
+
+
+        <div class="subject">
+
+          <div class="subject-icon">
+            🔢
+          </div>
+
+          <h3>
+            Mathematics
+          </h3>
+
+          <p>
+            Logical thinking, numeracy and problem solving.
+          </p>
+
+        </div>
+
+
+        <div class="subject">
+
+          <div class="subject-icon">
+            🔬
+          </div>
+
+          <h3>
+            Science
+          </h3>
+
+          <p>
+            Exploration, experiments and scientific thinking.
+          </p>
+
+        </div>
+
+
+        <div class="subject">
+
+          <div class="subject-icon">
+            💻
+          </div>
+
+          <h3>
+            ICT
+          </h3>
+
+          <p>
+            Digital literacy, technology and computer skills.
+          </p>
+
+        </div>
+
+
+        <div class="subject">
+
+          <div class="subject-icon">
+            🎨
+          </div>
+
+          <h3>
+            Creative Arts
+          </h3>
+
+          <p>
+            Creativity, imagination and artistic expression.
+          </p>
+
+        </div>
+
+
+        <div class="subject">
+
+          <div class="subject-icon">
+            ⚽
+          </div>
+
+          <h3>
+            Sports
+          </h3>
+
+          <p>
+            Fitness, teamwork, discipline and healthy living.
+          </p>
+
+        </div>
+
+
+        <div class="subject">
+
+          <div class="subject-icon">
+   
