@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Facilities | Soar High International School</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7faff;
+      color: #17233c;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* =========================
+       TOP BAR
+    ========================== */
+
+    .top-bar {
+      background: #102a72;
+      color: white;
+      padding: 9px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .top-bar span {
+      margin-right: 15px;
+    }
+
+    /* =========================
+       NAVIGATION
+    ========================== */
+
+    nav {
+      background: white;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffb703, #fb5607);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(251,86,7,0.3);
+    }
+
+    .logo h2 {
+      color: #102a72;
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .logo small {
+      color: #fb5607;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: #17233c;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #fb5607;
+    }
+
+    .nav-btn {
+      background: linear-gradient(135deg, #ffb703, #fb5607);
+      color: white !important;
+      padding: 11px 18px;
+      border-radius: 25px;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .page-hero {
+      min-height: 450px;
+
+      background:
+        linear-gradient(
+          120deg,
+          rgba(16,42,114,0.95),
+          rgba(36,85,180,0.82)
+        ),
+        url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1500&q=80");
+
+      background-size: cover;
+      background-position: center;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+
+      color: white;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+
+      position: absolute;
+
+      width: 350px;
+      height: 350px;
+
+      border-radius: 50%;
+
+      background: #ffb703;
+
+      opacity: 0.15;
+
+      right: -120px;
+      top: -120px;
+    }
+
+    .page-hero::after {
+      content: "";
+
+      position: absolute;
+
+      width: 250px;
+      height: 250px;
+
+      border-radius: 50%;
+
+      background: #fb5607;
+
+      opacity: 0.15;
+
+      left: -100px;
+      bottom: -100px;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 50px 20px;
+    }
+
+    .page-hero-content span {
+      color: #ffb703;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 14px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(42px, 7vw, 65px);
+      margin: 15px 0;
+    }
+
+    .page-hero p {
+      max-width: 720px;
+      margin: auto;
+      color: #edf2ff;
+      font-size: 17px;
+    }
+
+    /* =========================
+       SECTION TITLE
+    ========================== */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 50px;
+    }
+
+    .section-title span {
+      color: #fb5607;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .section-title h2 {
+      color: #102a72;
+      font-size: 38px;
+      margin: 10px 0;
+    }
+
+    .section-title p {
+      color: #667085;
+    }
+
+    /* =========================
+       FACILITY CARDS
+    ========================== */
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .facility-card {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+
+      box-shadow: 0 12px 35px rgba(16,42,114,0.08);
+
+      transition: 0.35s;
+
+      border-bottom: 5px solid #ffb703;
+    }
+
+    .facility-card:nth-child(2) {
+      border-bottom-color: #2a9d8f;
+    }
+
+    .facility-card:nth-child(3) {
+      border-bottom-color: #fb5607;
+    }
+
+    .facility-card:nth-child(4) {
+      border-bottom-color: #7b61ff;
+    }
+
+    .facility-card:nth-child(5) {
+      border-bottom-color: #00a8e8;
+    }
+
+    .facility-card:nth-child(6) {
+      border-bottom-color: #e63946;
+    }
+
+    .facility-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(16,42,114,0.15);
+    }
+
+    .facility-image {
+      height: 230px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .classroom {
+      background-image:
+        linear-gradient(
+          rgba(16,42,114,0.05),
+          rgba(251,86,7,0.1)
+        ),
+        url("https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .science-lab {
+      background-image:
+        linear-gradient(
+          rgba(42,157,143,0.08),
+          rgba(16,42,114,0.1)
+        ),
+        url("https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .library {
+      background-image:
+        linear-gradient(
+          rgba(251,86,7,0.08),
+          rgba(16,42,114,0.1)
+        ),
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .computer-lab {
+      background-image:
+        linear-gradient(
+          rgba(123,97,255,0.08),
+          rgba(16,42,114,0.1)
+        ),
+        url("https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .sports {
+      background-image:
+        linear-gradient(
+          rgba(0,168,232,0.08),
+          rgba(16,42,114,0.1)
+        ),
+        url("https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .creative {
+      background-image:
+        linear-gradient(
+          rgba(230,57,70,0.08),
+          rgba(16,42,114,0.1)
+        ),
+        url("https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .facility-content {
+      padding: 28px;
+    }
+
+    .facility-icon {
+      width: 60px;
+      height: 60px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #fff1cc;
+
+      border-radius: 17px;
+
+      font-size: 28px;
+
+      margin-bottom: 17px;
+    }
+
+    .facility-card:nth-child(2) .facility-icon {
+      background: #d8f3ef;
+    }
+
+    .facility-card:nth-child(3) .facility-icon {
+      background: #ffe1d5;
+    }
+
+    .facility-card:nth-child(4) .facility-icon {
+      background: #e7e0ff;
+    }
+
+    .facility-card:nth-child(5) .facility-icon {
+      background: #d9f4ff;
+    }
+
+    .facility-card:nth-child(6) .facility-icon {
+      background: #ffe0e3;
+    }
+
+    .facility-content h3 {
+      color: #102a72;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .facility-content p {
+      color: #667085;
+      font-size: 15px;
+    }
+
+    /* =========================
+       CAMPUS FEATURES
+    ========================== */
+
+    .features-section {
+      background: #eef5ff;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      background: white;
+      padding: 28px 18px;
+      border-radius: 20px;
+      text-align: center;
+
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+
+      transition: 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-7px);
+    }
+
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .feature h3 {
+      color: #102a72;
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .feature p {
+      color: #667085;
+      font-size: 13px;
+    }
+
+    /* =========================
+       SAFETY SECTION
+    ========================== */
+
+    .safety {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .safety-image {
+      min-height: 430px;
+
+      border-radius: 30px;
+
+      background:
+        linear-gradient(
+          rgba(16,42,114,0.1),
+          rgba(251,86,7,0.1)
+        ),
+        url("https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80");
+
+      background-size: cover;
+      background-position: center;
+
+      box-shadow: 0 20px 45px rgba(16,42,114,0.12);
+    }
+
+    .safety-text span {
+      color: #fb5607;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .safety-text h2 {
+      color: #102a72;
+      font-size: 38px;
+      line-height: 1.2;
+      margin: 12px 0 18px;
+    }
+
+    .safety-text p {
+      color: #667085;
+      margin-bottom: 20px;
+    }
+
+    .safety-list {
+      list-style: none;
+    }
+
+    .safety-list li {
+      background: white;
+      padding: 14px 18px;
+      margin: 10px 0;
+      border-radius: 12px;
+
+      box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+
+      font-weight: bold;
+    }
+
+    .safety-list li::before {
+      content: "✓";
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 22px;
+      height: 22px;
+
+      border-radius: 50%;
+
+      background: #2a9d8f;
+      color: white;
+
+      font-size: 12px;
+
+      margin-right: 9px;
+    }
+
+    /* =========================
+       CTA
+    ========================== */
+
+    .cta {
+      background:
+        linear-gradient(
+          120deg,
+          #fb5607,
+          #ff8c42,
+          #ffb703
+        );
+
+      color: white;
+
+      text-align: center;
+
+      border-radius: 30px;
+
+      padding: 65px 25px;
+
+      width: 90%;
+      max-width: 1200px;
+
+      margin: 0 auto 85px;
+    }
+
+    .cta h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: 0 auto 25px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+
+      background: white;
+      color: #fb5607;
+
+      padding: 14px 28px;
+
+      border-radius: 30px;
+
+      font-weight: bold;
+
+      transition: 0.3s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer {
+      background: #081a49;
+      color: white;
+      padding: 60px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+    }
+
+    footer h3 {
+      color: #ffb703;
+      margin-bottom: 18px;
+    }
+
+    footer p,
+    footer a {
+      color: #c9d5f1;
+      font-size: 14px;
+    }
+
+    footer a {
+      display: block;
+      margin: 8px 0;
+    }
+
+    footer a:hover {
+      color: #ffb703;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+
+      margin-top: 40px;
+
+      padding-top: 20px;
+
+      text-align: center;
+
+      color: #aab9d8;
+
+      font-size: 13px;
+    }
+
+    /* =========================
+       RESPONSIVE DESIGN
+    ========================== */
+
+    @media (max-width: 950px) {
+
+      nav ul {
+        gap: 12px;
+      }
+
+      .facility-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .safety {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+
+      .top-bar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav ul li a {
+        font-size: 12px;
+      }
+
+      .page-hero {
+        min-height: 400px;
+      }
+
+      .facility-grid,
+      .features-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .safety-text h2 {
+        font-size: 30px;
+      }
+
+      .safety-image {
+        min-height: 350px;
+      }
+
+      .cta h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       TOP BAR
+  ========================== -->
+
+  <div class="top-bar">
+
+    <div>
+      <span>📞 +234 800 000 0000</span>
+      <span>✉️ info@soarhighschool.com</span>
+    </div>
+
+    <div>
+      <span>Admissions Now Open</span>
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       NAVIGATION
+  ========================== -->
+
+  <nav>
+
+    <div class="logo">
+
+      <div class="logo-icon">
+        SH
+      </div>
+
+      <div>
+        <h2>SOAR HIGH</h2>
+        <small>INTERNATIONAL SCHOOL</small>
+      </div>
+
+    </div>
+
+
+    <ul>
+
+      <li>
+        <a href="index.html">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="about.html">
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="programs.html">
+          Programs
+        </a>
+      </li>
+
+      <li>
+        <a href="facilities.html">
+          Facilities
+        </a>
+      </li>
+
+      <li>
+        <a href="#contact">
+          Contact
+        </a>
+      </li>
+
+      <li>
+        <a href="index.html#admission" class="nav-btn">
+          Apply Now
+        </a>
+      </li>
+
+    </ul>
+
+  </nav>
+
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <section class="page-hero">
+
+    <div class="page-hero-content">
+
+      <span>
+        Our Learning Environment
+      </span>
+
+      <h1>
+        World-Class Facilities
+      </h1>
+
+      <p>
+        Explore a vibrant, safe and modern learning environment
+        designed to inspire curiosity, creativity, collaboration
+        and academic excellence.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       FACILITIES
+  ========================== -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <span>
+          Explore Our Campus
+        </span>
+
+        <h2>
+          Facilities Designed for Excellence
+        </h2>
+
+        <p>
+          At Soar High International School, our facilities are
+          designed to support both academic development and the
+          overall growth of every student.
+        </p>
+
+      </div>
+
+
+      <div class="facility-grid">
+
+
+        <!-- CLASSROOM -->
+
+        <div class="facility-card">
+
+          <div class="facility-image classroom"></div>
+
+          <div class="facility-content">
+
+            <div class="facility-icon">
+              🏫
+            </div>
+
+            <h3>
+              Modern Classrooms
+            </h3>
+
+            <p>
+              Bright, comfortable and well-organized classrooms
+              provide an engaging environment where students can
+              concentrate, collaborate and enjoy learning.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- SCIENCE LAB -->
+
+        <div class="facility-card">
+
+          <div class="facility-image science-lab"></div>
+
+          <div class="facility-content">
+
+            <div class="facility-icon">
+              🔬
+            </div>
+
+            <h3>
+              Science Laboratory
+            </h3>
+
+            <p>
+              Our science facilities allow students to explore
+              scientific concepts through practical experiments,
+              observation and hands-on activities.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- LIBRARY -->
+
+        <div class="facility-card">
+
+          <div class="facility-image library"></div>
+
+          <div class="facility-content">
+
+            <div class="facility-icon">
+              📚
+            </div>
+
+            <h3>
+              School Library
+            </h3>
+
+            <p>
+              A peaceful learning space filled with resources
+              that encourage reading, research, independent
+              learning and intellectual curiosity.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- COMPUTER LAB -->
+
+        <div class="facility-card">
+
+          <div class="facility-image computer-lab"></div>
+
+          <div class="facility-content">
+
+            <div class="facility-icon">
+              💻
+            </div>
+
+            <h3>
+              ICT & Computer Lab
+            </h3>
+
+            <p>
+              Students develop digital literacy and practical
+              technology skills in a modern computer learning
+              environment.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- SPORTS -->
+
+        <div class="facility-card">
+
+          <div class="facility-image sports"></div>
+
+          <div class="facility-content">
+
+            <div class="facility-icon">
+              ⚽
+            </div>
+
+            <h3>
+              Sports Facilities
+            </h3>
+
+            <p>
+              Our sporting environment encourages fitness,
+              teamwork, discipline, healthy competition and
+              active lifestyles.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- CREATIVE -->
+
+        <div class="facility-card">
+
+          <div class="facility-image creative"></div>
+
+          <div class="facility-content">
+
+            <div class="facility-icon">
+              🎨
+            </div>
+
+            <h3>
+              Creative Arts Space
+            </h3>
+
+            <p>
+              Students have opportunities to express themselves
+              through art, design, music, drama and other creative
+              activities.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CAMPUS FEATURES
+  ========================== -->
+
+  <section class="features-section">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <span>
+          More Than Buildings
+        </span>
+
+        <h2>
+          A Complete Learning Environment
+        </h2>
+
+        <p>
+          Every part of our school environment is designed to
+          support student wellbeing, learning and development.
+        </p>
+
+      </div>
+
+
+      <div class="features-grid">
+
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            🛡️
+          </div>
+
+          <h3>
+            Safe Environment
+          </h3>
+
+          <p>
+            Student safety and wellbeing remain important
+            priorities across our school.
+          </p>
+
+        </div>
+
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            📶
+          </div>
+
+          <h3>
+            Digital Learning
+          </h3>
+
+          <p>
+            Technology supports modern teaching and learning
+            experiences.
+          </p>
+
+        </div>
+
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            🌳
+          </div>
+
+          <h3>
+            Green Spaces
+          </h3>
+
+          <p>
+            Comfortable outdoor spaces provide opportunities
+            for relaxation and recreation.
+          </p>
+
+        </div>
+
+
+        <div class="feature">
+
+          <div class="feature-icon">
+           
